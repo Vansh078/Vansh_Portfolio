@@ -8,12 +8,6 @@ export default function Leadership() {
       organization: 'Innogeeks Technical Community',
       desc: 'Directed campus-wide operational pipelines, community programs, and resource allocation. Managed operations for technical developer bootcamps and collaborative coding events.',
       badge: 'MANAGEMENT_NODE'
-    },
-    {
-      role: 'Organizing Committee Member',
-      organization: 'NASA Space Apps Challenge & IWOC 3.0',
-      desc: 'Co-organized flagship local hackathons and collaborative developer sprints. Coordinated participant operations, server logistics, and evaluation workflows.',
-      badge: 'EVENT_COORDINATION'
     }
   ];
 
@@ -37,7 +31,7 @@ export default function Leadership() {
 
               <h4 className="lead-organization font-mono text-gradient">{lead.organization}</h4>
               <p className="lead-desc text-secondary">{lead.desc}</p>
-              
+
               <div className="lead-footer font-mono text-xs text-muted">
               </div>
             </div>

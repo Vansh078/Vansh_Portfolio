@@ -20,11 +20,38 @@ const GithubIcon = ({ className, size = 20 }) => (
 
 const PROJECTS_DATA = [
   {
+    title: 'RAG Course Assistant',
+    subtitle: 'Retrieval-Augmented Generation Service',
+    desc: 'Built a RAG question-answering service over a web development video course that returns answers citing exact lecture timestamps. Ingested videos from S3, transcribed with Whisper, chunked into 350-token windows. Combined pgvector cosine similarity with PostgreSQL full-text search, fused via Reciprocal Rank Fusion, and generated answers with GPT-4.1. Added evaluation harness scoring Recall@k and MRR.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'AWS S3', 'OpenAI (GPT-4.1, Whisper, text-embedding-3-large)'],
+    metrics: 'Hybrid Retrieval: Vector + FTS | RRF Fusion',
+    github: 'https://github.com/Vansh078/rag_based_ai.git',
+    consoleType: 'ai',
+    consoleData: {
+      endpoint: 'POST /api/v1/rag/query',
+      response: `{
+  "question": "How to configure CORS in Spring Boot?",
+  "answer": "Use @CrossOrigin annotation or WebMvcConfigurer...",
+  "citations": [
+    {"lecture": "Module 3 - Security", "timestamp": "12:34", "score": 0.92},
+    {"lecture": "Module 5 - Advanced Config", "timestamp": "08:15", "score": 0.87}
+  ],
+  "retrieval": {
+    "vector_top_k": 5,
+    "fts_top_k": 5,
+    "fusion_method": "reciprocal_rank_fusion"
+  },
+  "model": "gpt-4.1",
+  "latency_ms": 1240
+}`
+    }
+  },
+  {
     title: 'Simple Email Service (SES)',
-    subtitle: 'Transactional Email microservice',
+    subtitle: 'Transactional Email Microservice',
     desc: 'A robust transactional email microservice. Built RESTful API endpoints for sending emails. Utilizes AWS SES for delivery. Integrated with PostgreSQL for template storage and analytics tracking.',
-    tech: ['Spring Boot', 'AWS SES', 'Postgresql'],
-    metrics: 'API Latency: 45ms',
+    tech: ['Java', 'Spring Boot', 'AWS SES', 'PostgreSQL'],
+    metrics: 'API Latency: 45ms | Retry Logic: Exponential Backoff',
     github: 'https://github.com/Vansh078/email-service.git',
     consoleType: 'rest',
     consoleData: {
@@ -37,28 +64,28 @@ const PROJECTS_DATA = [
     }
   },
   {
-    title: 'Kubernetes Cluster Service',
+    title: 'Kubernetes Cluster Deployment',
     subtitle: 'Orchestrated Microservice Pipeline',
-    desc: 'An automated container orchestration configuration deploying and monitoring critical microservices. Features horizontal pod autoscaling, ingress routing, health checks, and secure secrets management.',
-    tech: ['Kubernetes', 'Docker', 'AWS C2', 'YAML Configurations'],
-    metrics: 'Pod Auto-scale: 2-10 | Target CPU: 70%',
+    desc: 'Set up and managed a lightweight Kubernetes cluster using K3s for resource-constrained nodes. Containerized Spring Boot applications using Docker and automated deployment and scaling on K3s.',
+    tech: ['Docker', 'Kubernetes', 'K3s', 'YAML Configurations'],
+    metrics: 'K3s Cluster | Auto-scaling | Resource-Constrained',
     github: 'https://github.com/Vansh078/kubernates-service.git',
     consoleType: 'k3s',
     consoleData: {
       endpoint: 'kubectl get pods -n production',
-      response: `NAME                             READY   STATUS    RESTARTS   AGE
-email-service-5cbd749c95-h8xrw  1/1     Running   0          4d12h
-email-service-5cbd749c95-kjlsw  1/1     Running   0          4d12h
-solar-logger-84bc78bdf4-qp9xz   1/1     Running   1          12d
-[SYS] EKS Node Status: 3 Nodes (ACTIVE, HEALTHY)`
+      response: `NAME                              READY   STATUS    RESTARTS   AGE
+email-service-5cbd749c95-h8xrw    1/1     Running   0          4d12h
+email-service-5cbd749c95-kjlsw    1/1     Running   0          4d12h
+rag-assistant-84bc78bdf4-qp9xz    1/1     Running   0          2d
+[SYS] K3s Node Status: 3 Nodes (ACTIVE, HEALTHY)`
     }
   },
   {
-    title: 'Solar Logger & Cleaner',
+    title: 'Solar Panel Data Logger & Cleaning System',
     subtitle: 'AI-Driven Automated Maintenance',
-    desc: 'An intelligent IoT + AI system that predicts solar panel dust accumulation and triggers automated water-cleaning mechanisms based on performance degradation predictions.',
-    tech: ['IoT Hardware', 'Python AI', 'Spring Boot', 'Actuators'],
-    metrics: 'Prediction Accuracy: 94.2%',
+    desc: 'Built an AI-based cleanliness prediction model and automated solar panel cleaning workflow. Automated data logging and cleaning triggers using n8n, reducing manual monitoring effort. Integrated sensor data pipelines to trigger alerts and cleaning cycles based on real-time readings.',
+    tech: ['IoT Hardware', 'Python AI/ML', 'Spring Boot', 'n8n', 'Actuators'],
+    metrics: 'Prediction Accuracy: 94.2% | Automated via n8n',
     github: 'https://github.com/Vansh078/solar_panel_cleaning.git',
     consoleType: 'ai',
     consoleData: {
@@ -108,10 +135,10 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="project-github-link"
                       title="View GitHub Repository"
-                      style={{ 
-                        color: 'var(--text-secondary)', 
-                        display: 'flex', 
-                        alignItems: 'center', 
+                      style={{
+                        color: 'var(--text-secondary)',
+                        display: 'flex',
+                        alignItems: 'center',
                         justifyContent: 'center',
                         transition: 'color 0.2s, transform 0.2s'
                       }}

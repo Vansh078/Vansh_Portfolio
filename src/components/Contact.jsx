@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Send, Terminal, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { Mail, Phone, Send, Terminal, AlertCircle, CheckCircle2, Loader2, FileText } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const Github = ({ className, size = 20 }) => (
@@ -184,6 +184,14 @@ export default function Contact() {
                 <div className="contact-card-content font-mono">
                   <span className="card-label">GitHub</span>
                   <span className="card-value">github/Vansh078</span>
+                </div>
+              </a>
+
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="contact-info-card glass-card green-hover" download>
+                <FileText className="contact-card-icon text-green" />
+                <div className="contact-card-content font-mono">
+                  <span className="card-label">Resume</span>
+                  <span className="card-value">Download PDF</span>
                 </div>
               </a>
             </div>

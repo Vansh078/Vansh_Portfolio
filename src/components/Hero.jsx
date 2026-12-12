@@ -46,16 +46,16 @@ export default function Hero() {
         <div className="hero-content">
           <div className="hero-badge font-mono">
             <Server size={14} className="text-green" />
-            <span>Java Backend Devloper</span>
+            <span>Backend Developer · Java, Go, Python</span>
           </div>
-          
+
           <h1 className="hero-title">
             Hi, I am <br />
             <span className="text-gradient font-display">Vansh Agrawal</span>
           </h1>
-          
+
           <p className="hero-subtitle">
-            A <strong className="text-white">Java Backend Developer</strong> building robust REST APIs with Spring Boot, optimizing database layers, and scaling application workflows on AWS.
+            A <strong className="text-white">Backend Developer</strong> building scalable REST APIs with Spring Boot & Go, designing RAG systems with FastAPI & pgvector, and deploying cloud-native workloads on AWS & Kubernetes.
           </p>
 
           <div className="hero-actions">
@@ -65,6 +65,9 @@ export default function Hero() {
             <button onClick={() => scrollTo('contact')} className="btn btn-secondary">
               Contact Me <TerminalIcon size={16} />
             </button>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" download>
+              <FileText size={16} /> Download Resume
+            </a>
           </div>
         </div>
 
